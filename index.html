@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloodConnect | Blood Groups</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff7f7;
+      color: #333;
+    }
+
+    header {
+      background: #c62828;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav {
+      background: #8e0000;
+      padding: 12px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    .hero h2 {
+      color: #b71c1c;
+    }
+
+    .search-box {
+      display: block;
+      width: 90%;
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .blood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      padding: 15px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .blood-card {
+      background: white;
+      border: 2px solid #ef9a9a;
+      border-radius: 12px;
+      padding: 20px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .blood-card:hover {
+      background: #ffebee;
+      transform: translateY(-3px);
+    }
+
+    .blood-card h2 {
+      color: #c62828;
+      font-size: 32px;
+      margin: 5px;
+    }
+
+    .details {
+      display: none;
+      background: white;
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 5px solid #c62828;
+      width: 90%;
+    }
+
+    footer {
+      background: #8e0000;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🩸 BloodConnect</h1>
+    <p>Learn about blood groups and blood donation</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#bloodgroups">Blood Groups</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>Know Your Blood Group</h2>
+    <p>Explore the eight common blood groups.</p>
+    <p>Tap a blood group to learn more.</p>
+  </section>
+
+  <section id="bloodgroups">
+    <h2 style="text-align:center;color:#b71c1c;">
+      Blood Group Information
+    </h2>
+
+    <input
+      class="search-box"
+      type="text"
+      id="bloodSearch"
+      placeholder="Search blood group (A+, O-, etc.)"
+      oninput="searchBloodGroups()"
+    >
+
+    <div class="blood-grid" id="bloodGrid">
+
+      <div class="blood-card" onclick="showBlood('A+')">
+        <h2>A+</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('A-')">
+        <h2>A−</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('B+')">
+        <h2>B+</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('B-')">
+        <h2>B−</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('AB+')">
+        <h2>AB+</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('AB-')">
+        <h2>AB−</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('O+')">
+        <h2>O+</h2>
+        <p>Blood Group</p>
+      </div>
+
+      <div class="blood-card" onclick="showBlood('O-')">
+        <h2>O−</h2>
+        <p>Blood Group</p>
+      </div>
+
+    </div>
+
+    <div class="details" id="bloodDetails"></div>
+  </section>
+
+<section id="awareness" style="padding:30px 15px;background:#fff7f7;">
+
+  <h2 style="text-align:center;color:#b71c1c;">
+    ❤️ Blood Donation Awareness
+  </h2>
+
+  <p style="text-align:center;">
+    Blood donation helps hospitals care for patients who need blood
+    during emergencies, surgeries and certain medical treatments.
+  </p>
+
+  <div style="background:white;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>🩸 Why Is Blood Donation Important?</h3>
+    <ul>
+      <li>Helps patients who need blood transfusions.</li>
+      <li>Supports medical treatment and emergency care.</li>
+      <li>Helps maintain blood supplies in hospitals.</li>
+      <li>Encourages kindness and community support.</li>
+    </ul>
+  </div>
+
+  <div style="background:white;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>📋 General Donor Eligibility</h3>
+    <ul>
+      <li>Blood donors in India generally must be at least 18 years old.</li>
+      <li>They must meet the required health and weight criteria.</li>
+      <li>They should be feeling well and meet medical screening requirements.</li>
+      <li>Blood bank staff must check eligibility before donation.</li>
+    </ul>
+    <p style="color:#c62828;font-weight:bold;">
+      Important: People under 18 must not donate blood.
+    </p>
+  </div>
+
+  <div style="background:white;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>🥗 Before Blood Donation</h3>
+    <ul>
+      <li>Eat regular, nutritious meals.</li>
+      <li>Drink enough water.</li>
+      <li>Get adequate sleep.</li>
+      <li>Follow the blood bank's instructions.</li>
+    </ul>
+  </div>
+
+  <div style="background:white;padding:18px;margin:15px 0;border-radius:12px;">
+    <h3>💧 After Blood Donation</h3>
+    <ul>
+      <li>Follow the medical staff's advice.</li>
+      <li>Drink fluids and have refreshments.</li>
+      <li>Rest if you feel tired or dizzy.</li>
+      <li>Contact medical staff if you feel unwell.</li>
+    </ul>
+  </div>
+
+  <p style="text-align:center;color:#777;font-size:13px;">
+    Educational information only. Actual eligibility and donation
+    procedures are decided by qualified blood bank staff.
+  </p>
+
+</section>
+
+<section id="bloodbanks" style="padding:30px 15px;background:#fff;">
+
+  <h2 style="text-align:center;color:#b71c1c;">
+    🏥 Find Blood Banks
+  </h2>
+
+  <p style="text-align:center;">
+    Search for blood bank information by city.
+  </p>
+
+  <input
+    type="text"
+    id="citySearch"
+    placeholder="Enter city name..."
+    oninput="searchBloodBanks()"
+    style="width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;"
+  >
+
+  <div id="bankResults"></div>
+
+  <p style="font-size:13px;color:#777;">
+    Demonstration listings only. Verify the address, contact details
+    and blood availability directly before visiting.
+  </p>
+
+</section>
+
+  <footer>
+    <p>BloodConnect | School Project</p>
+    <p>Learn • Share • Help</p>
+  </footer>
+
+  <script>
+    const bloodInfo = {
+      "A+": "A positive blood has A antigens and the Rh factor on red blood cells.",
+      "A-": "A negative blood has A antigens but does not have the Rh factor.",
+      "B+": "B positive blood has B antigens and the Rh factor on red blood cells.",
+      "B-": "B negative blood has B antigens but does not have the Rh factor.",
+      "AB+": "AB positive blood has both A and B antigens and the Rh factor.",
+      "AB-": "AB negative blood has A and B antigens but does not have the Rh factor.",
+      "O+": "O positive blood has neither A nor B antigens, but it has the Rh factor.",
+      "O-": "O negative blood has neither A nor B antigens and does not have the Rh factor."
+    };
+
+    function showBlood(group) {
+      const details = document.getElementById("bloodDetails");
+
+      details.style.display = "block";
+      details.innerHTML = `
+        <h2 style="color:#c62828;">Blood Group ${group}</h2>
+        <p>${bloodInfo[group]}</p>
+        <p><b>Note:</b> Blood transfusion compatibility must be confirmed by medical professionals through proper testing.</p>
+      `;
+
+      details.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
+    }
+
+    function searchBloodGroups() {
+      const search = document
+        .getElementById("bloodSearch")
+        .value
+        .toUpperCase()
+        .replace("−", "-")
+        .trim();
+
+      const cards = document.querySelectorAll(".blood-card");
+
+      cards.forEach(card => {
+        const group = card.querySelector("h2").innerText
+          .replace("−", "-");
+
+        card.style.display = group.includes(search)
+          ? "block"
+          : "none";
+      });
+    }
+const bloodBanks = [
+  {
+    name: "Government General Hospital Blood Bank",
+    city: "Nellore",
+    address: "Nellore, Andhra Pradesh"
+  },
+  {
+    name: "Government General Hospital Blood Bank",
+    city: "Kadapa",
+    address: "Kadapa, Andhra Pradesh"
+  },
+  {
+    name: "Government General Hospital Blood Bank",
+    city: "Tirupati",
+    address: "Tirupati, Andhra Pradesh"
+  },
+  {
+    name: "Government General Hospital Blood Bank",
+    city: "Guntur",
+    address: "Guntur, Andhra Pradesh"
+  }
+];
+
+function searchBloodBanks() {
+  const search = document
+    .getElementById("citySearch")
+    .value.toLowerCase().trim();
+
+  const results = bloodBanks.filter(bank =>
+    bank.city.toLowerCase().includes(search)
+  );
+
+  const container = document.getElementById("bankResults");
+
+  if (results.length === 0) {
+    container.innerHTML = "<p>No matching demo listings found.</p>";
+    return;
+  }
+
+  container.innerHTML = results.map(bank => `
+    <div style="
+      background:#fff0f0;
+      padding:16px;
+      margin:15px 0;
+      border-radius:10px;
+      border-left:5px solid #c62828;
+    ">
+      <h3>🏥 ${bank.name}</h3>
+      <p>📍 ${bank.address}</p>
+      
+<a
+  
+<a
+  href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bank.name + ' ' + bank.address)}"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  📍 Search location on Google Maps
+</a>
+
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Search location on Google Maps →
+</a>
+
+    </div>
+  `).join("");
+}
+
+searchBloodBanks();
+
+  </script>
+
+</body>
+</html>
